@@ -18,43 +18,25 @@ import {
 } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
 
+import { colorValidation } from '../valitions';
 import { saveColor } from '../actions';
 
 import { toast } from 'sonner';
 
-const formSchema = z.object({
-	name: z
-		.string()
-		.min(3, {
-			message: 'Name must be at least 3 characters.',
-		})
-		.max(100, {
-			message: 'Name must be less than 100 characters.',
-		}),
-	color: z
-		.string()
-		.min(3, {
-			message: 'Color must be at least 3 characters.',
-		})
-		.max(10, {
-			message: 'Color must be less than 10 characters.',
-		}),
-});
-
-const defaultValues = {
-	name: '',
-	color: '',
-};
-
 const Form = () => {
 	const router = useRouter();
 
-	const form = useForm<z.infer<typeof formSchema>>({
-		resolver: zodResolver(formSchema),
+	const defaultValues = {
+		name: '',
+		color: '',
+	};
+
+	const form = useForm<z.infer<typeof colorValidation>>({
+		resolver: zodResolver(colorValidation),
 		defaultValues,
 	});
 
-	const onSubmit = async (values: z.infer<typeof formSchema>) => {
+	const onSubmit = async (values: z.infer<typeof colorValidation>) => {
 		const { name, color } = values;
 
 		if (!CSS.supports('color', color)) {
