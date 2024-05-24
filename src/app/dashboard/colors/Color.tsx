@@ -41,7 +41,7 @@ const Color = ({
 
 	return (
 		<>
-			<TableRow key={color.id}>
+			<TableRow>
 				<TableCell className='hidden md:table-cell'>{color.id}</TableCell>
 				<TableCell className='capitalize'>{color.name}</TableCell>
 				<TableCell className='flex items-center gap-4'>
